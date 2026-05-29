@@ -1,0 +1,459 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1a2a3a 0%, #0f1a24 100%);
+    font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+}
+
+/* main container */
+.game-wrapper {
+    max-width: 1300px;
+    width: 100%;
+    background: rgba(255, 248, 225, 0.1);
+    backdrop-filter: blur(2px);
+    border-radius: 3rem;
+    padding: 1.5rem;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.1);
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #FFE6B0, #FFB347);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 0.25rem;
+}
+
+.sub {
+    text-align: center;
+    color: #cddde9;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-style: italic;
+    border-bottom: 1px dashed #ffb34770;
+    display: inline-block;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 0.5rem;
+}
+
+/* grid layout — responsive */
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0 1rem;
+}
+
+/* each card container with 3D perspective */
+.card {
+    background-color: transparent;
+    width: 280px;
+    height: 380px;
+    perspective: 1500px;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+    border-radius: 28px;
+    box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* flipped state = twist */
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* front & back faces */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem;
+    box-sizing: border-box;
+}
+
+/* FRONT side — character persona */
+.card-front {
+    background: linear-gradient(145deg, #fff5e6, #ffe0c0);
+    border: 3px solid #ffc285;
+    box-shadow: inset 0 0 15px rgba(255,140,0,0.2), 0 8px 18px rgba(0,0,0,0.2);
+    font-weight: bold;
+}
+
+/* avatar style */
+.avatar {
+    width: 110px;
+    height: 110px;
+    background: #f3bc6e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: bold;
+    color: #3e2a1f;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+    border: 3px solid #ffeedd;
+    transition: 0.2s;
+    background: radial-gradient(circle at 30% 25%, #ffcf9a, #e7a552);
+}
+
+.character-name {
+    font-size: 1.9rem;
+    font-weight: 800;
+    background: linear-gradient(120deg, #b64926, #e67e22);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+.role-badge {
+    background: #ffd966cc;
+    padding: 0.3rem 1rem;
+    border-radius: 60px;
+    font-size: 0.8rem;
+    color: #4a2a0c;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+
+/* BACK SIDE — photo + dialogue */
+.card-back {
+    background: linear-gradient(135deg, #1f2c38, #0e1a24);
+    transform: rotateY(180deg);
+    border: 2px solid #f6bd60;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.3);
+    color: #fef7e6;
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+}
+
+.photo-dialogue-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0.8rem;
+}
+
+.back-photo-container {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ffb347;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    background: #2c2b2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.back-emoji-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: radial-gradient(circle at 30% 25%, #ffcf9a, #e7a552);
+}
+
+.back-dialogue-box {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    padding: 0.8rem 1rem;
+    border-radius: 24px;
+    width: 95%;
+    border-left: 5px solid #ffb347;
+    margin-top: 0.5rem;
+}
+
+.dialogue-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: 'Segoe UI', 'Quicksand', cursive;
+    letter-spacing: 1px;
+    color: #ffdd99;
+    text-shadow: 0 2px 3px black;
+    word-break: break-word;
+}
+
+.dialogue-sub {
+    font-size: 0.65rem;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+/* extra hover effect for cards */
+.card:hover .card-front {
+    border-color: #ffb347;
+    transform: scale(1.01);
+    transition: 0.1s;
+}
+
+.card:hover {
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,0.3));
+}
+
+/* ==================== */
+/* BOSS CARD STYLES */
+/* ==================== */
+.boss-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.hidden-boss {
+    display: none !important;
+}
+
+.boss-card {
+    filter: drop-shadow(0 0 8px rgba(255, 100, 0, 0.4));
+    transition: all 0.3s;
+    transform: scale(1.02);
+}
+
+.boss-card .card-front {
+    background: linear-gradient(145deg, #2c2b2b, #1f1b16);
+    border: 3px solid #ffaa33;
+    box-shadow: 0 0 20px rgba(255, 160, 0, 0.5);
+}
+
+.boss-card .character-name {
+    background: linear-gradient(135deg, #ffcc77, #ff8822);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.4rem;
+}
+
+.boss-card .avatar {
+    background: radial-gradient(circle, #f3a257, #b45f1b);
+    box-shadow: 0 0 0 3px gold;
+}
+
+.boss-card .card-back {
+    background: linear-gradient(145deg, #331f0c, #1f1306);
+    border: 2px solid #ffaa44;
+}
+
+.boss-card .dialogue-text {
+    font-size: 1.1rem;
+    color: #ffcc88;
+}
+
+/* ==================== */
+/* TOAST NOTIFICATION */
+/* ==================== */
+.boss-unlock-toast {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: radial-gradient(circle, #ffb347, #d35400);
+    color: #fff3c9;
+    padding: 1rem 2rem;
+    border-radius: 60px;
+    font-weight: bold;
+    font-size: 1.4rem;
+    z-index: 200;
+    opacity: 0;
+    transition: 0.25s ease;
+    pointer-events: none;
+    box-shadow: 0 0 20px gold, 0 5px 15px rgba(0,0,0,0.3);
+    white-space: nowrap;
+    font-family: monospace;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.boss-unlock-toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    top: 18%;
+}
+
+/* ==================== */
+/* PROGRESS COUNTER */
+/* ==================== */
+.counter {
+    background: #00000055;
+    border-radius: 40px;
+    padding: 0.5rem 1.2rem;
+    color: #ffefcf;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+}
+
+/* ==================== */
+/* BUTTONS & INFO BAR */
+/* ==================== */
+.info-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.reset-btn {
+    background: #2d3e4b;
+    border: none;
+    color: #ffdca8;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.7rem 2rem;
+    border-radius: 60px;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 5px 0 #0e1a1f;
+    font-family: inherit;
+}
+
+.reset-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0e1a1f;
+}
+
+footer {
+    text-align: center;
+    margin-top: 1.8rem;
+    font-size: 0.75rem;
+    color: #b9c7d4;
+    line-height: 1.5;
+}
+
+footer br {
+    display: block;
+    margin: 4px 0;
+}
+
+/* ==================== */
+/* RESPONSIVE DESIGN */
+/* ==================== */
+@media (max-width: 680px) {
+    .card-grid {
+        gap: 1.2rem;
+    }
+    .card {
+        width: 240px;
+        height: 340px;
+    }
+    .avatar {
+        width: 85px;
+        height: 85px;
+        font-size: 3rem;
+    }
+    .back-photo-container {
+        width: 100px;
+        height: 100px;
+    }
+    .character-name {
+        font-size: 1.5rem;
+    }
+    .dialogue-text {
+        font-size: 1rem;
+    }
+    .boss-card .character-name {
+        font-size: 1.2rem;
+    }
+    .boss-unlock-toast {
+        font-size: 1rem;
+        padding: 0.7rem 1.2rem;
+        white-space: nowrap;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .reset-btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ==================== */
+/* ANIMATIONS */
+/* ==================== */
+@keyframes glowPulse {
+    0% { 
+        opacity: 0.4; 
+        transform: scale(0.96); 
+        filter: blur(1px);
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1); 
+        filter: blur(0);
+    }
+}
+
+.boss-section:not(.hidden-boss) {
+    animation: glowPulse 0.5s ease-out;
+}
+
+@keyframes bossAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.boss-section:not(.hidden-boss) .boss-card {
+    animation: bossAppear 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+}

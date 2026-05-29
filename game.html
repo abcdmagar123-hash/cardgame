@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Card Twist Game | Friends' Dialogue with Photos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <h1>🎴 TWIST & TALK 🃏</h1>
+        <div style="text-align: center;"><span class="sub">click any card → flip & reveal character photo + dialogue</span></div>
+
+        <!-- Friend Cards Grid -->
+        <div class="card-grid" id="cardGrid">
+            <!-- cards will be injected via JavaScript -->
+        </div>
+
+        <!-- BOSS CARD SECTION - Hidden until all friend cards are twisted -->
+        <div id="bossContainer" class="boss-section hidden-boss">
+            <div class="card boss-card" id="bossCard">
+                <div class="card-inner">
+                    <!-- FRONT BOSS SIDE -->
+                    <div class="card-front">
+                        <div class="avatar">👑🧂</div>
+                        <div class="character-name">SANDESH "ACHAR KO RAJA"</div>
+                        <div class="role-badge">🔻 ACHAR DISTRIBUTOR 🔻</div>
+                        <div style="margin-top: 0.8rem; font-size: 0.7rem; color: #ffb347;">★ FINAL BOSS ★</div>
+                    </div>
+                    <!-- BACK BOSS SIDE (photo + dialogue) -->
+                    <div class="card-back">
+                        <div class="photo-dialogue-container">
+                            <div class="back-photo-container">
+                                <img src="images/sandesh.jpg" alt="Sandesh Achar" class="back-photo" onerror="this.style.display='none'; this.parentNode.querySelector('.back-emoji-fallback').style.display='flex';">
+                                <div class="back-emoji-fallback" style="display: none; font-size: 4rem;">👑🧂</div>
+                            </div>
+                            <div class="back-dialogue-box">
+                                <div class="dialogue-text">“Achar ko Raja, Distribution Mera!”</div>
+                                <div class="dialogue-sub">— Sandesh Achar Distributor —</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-bar">
+            <button class="reset-btn" id="resetAllBtn">⟳ reset all cards</button>
+            <div class="counter" id="flipCounter">📦 flipped: 0 / 6</div>
+            <button class="reset-btn" id="hardResetBtn">🔄 full reset + hide boss</button>
+        </div>
+        <footer>
+            💬 Twist any card to see character photo + secret dialogue!<br>
+            ⚡ Twist ALL 6 friend cards to unleash the hidden BOSS: SANDESH ACHAR DISTRIBUTOR ⚡
+        </footer>
+    </div>
+
+    <!-- Toast notification for boss unlock -->
+    <div id="bossUnlockToast" class="boss-unlock-toast">⚡ BOSS UNLOCKED: SANDESH ACHAR ⚡</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
